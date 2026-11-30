@@ -4,36 +4,152 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Last Dungeon — Descarga Oficial Android</title>
+    <link rel="icon" type="image/png" href="logo.png">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background-color: #0b1116; color: #e2e8f0; line-height: 1.6; }
-        header { background: linear-gradient(180deg, #064e3b 0%, #0b1116 100%); padding: 60px 20px; text-align: center; border-bottom: 2px solid #10b981; }
-        .badge { display: inline-block; background: #065f46; color: #6ee7b7; border: 1px solid #10b981; padding: 5px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 16px; text-transform: uppercase; }
-        h1 { font-size: 3rem; color: #4ade80; text-shadow: 0 4px 0 #064e3b; letter-spacing: 3px; margin-bottom: 12px; }
-        .subtitle { max-width: 620px; margin: 0 auto 30px; color: #cbd5e1; font-size: 1.15rem; }
-        .btn-download { display: inline-block; background: #eab308; color: #1c1917; font-weight: 900; font-size: 1.15rem; padding: 18px 36px; border-radius: 10px; text-decoration: none; box-shadow: 0 6px 0 #a16207; transition: transform 0.1s; }
+        
+        /* Encabezado Hero con Logo y Fondo del Juego */
+        header {
+            background: linear-gradient(180deg, rgba(6, 78, 59, 0.92) 0%, rgba(11, 17, 22, 0.98) 100%), url('menu.jpg') center/cover no-repeat;
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 3px solid #10b981;
+        }
+        .game-logo {
+            width: 110px;
+            height: 110px;
+            border-radius: 18px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+            margin-bottom: 16px;
+            image-rendering: pixelated;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(6, 95, 70, 0.9);
+            color: #6ee7b7;
+            border: 1px solid #10b981;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
+        h1 { font-size: 3.1rem; color: #4ade80; text-shadow: 0 4px 0 #064e3b; letter-spacing: 3px; margin-bottom: 12px; }
+        .subtitle { max-width: 640px; margin: 0 auto 30px; color: #e2e8f0; font-size: 1.15rem; }
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #eab308;
+            color: #1c1917;
+            font-weight: 900;
+            font-size: 1.15rem;
+            padding: 18px 36px;
+            border-radius: 10px;
+            text-decoration: none;
+            box-shadow: 0 6px 0 #a16207;
+            transition: transform 0.1s, background 0.15s;
+        }
         .btn-download:hover { background: #facc15; transform: translateY(-2px); }
         .btn-download:active { transform: translateY(2px); box-shadow: 0 2px 0 #a16207; }
-        .container { max-width: 960px; margin: 0 auto; padding: 40px 20px; }
-        h2 { color: #4ade80; font-size: 1.8rem; margin-bottom: 20px; border-left: 4px solid #eab308; padding-left: 12px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 40px; }
+
+        .container { max-width: 1040px; margin: 0 auto; padding: 45px 20px; }
+        h2 { color: #4ade80; font-size: 1.8rem; margin-bottom: 22px; border-left: 4px solid #eab308; padding-left: 12px; }
+        
+        /* Galería de Capturas del Juego */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+        .shot {
+            background: #131c24;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .shot:hover { transform: translateY(-4px); border-color: #10b981; }
+        .shot img { width: 100%; height: 185px; object-fit: cover; display: block; image-rendering: pixelated; }
+        .shot-caption { padding: 12px 16px; font-size: 0.92rem; color: #cbd5e1; }
+        .shot-caption strong { color: #facc15; display: block; margin-bottom: 2px; }
+
+        /* Grid de Niveles y Características */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 18px; margin-bottom: 45px; }
         .card { background: #131c24; border: 1px solid #1e293b; border-radius: 12px; padding: 20px; }
         .card h3 { color: #facc15; margin-bottom: 8px; font-size: 1.15rem; }
         .card p { color: #94a3b8; font-size: 0.95rem; }
+
         .steps-box { background: #131c24; border: 1px solid #1e293b; border-radius: 12px; padding: 24px; margin-bottom: 40px; }
         .steps-box li { margin-left: 20px; margin-bottom: 10px; color: #cbd5e1; }
-        footer { text-align: center; padding: 24px; border-top: 1px solid #1e293b; color: #64748b; font-size: 0.9rem; }
+        code { background: #0b1116; padding: 2px 6px; border-radius: 4px; color: #6ee7b7; }
+        footer { text-align: center; padding: 28px 20px; border-top: 1px solid #1e293b; color: #64748b; font-size: 0.9rem; }
     </style>
 </head>
 <body>
     <header>
-        <span class="badge">Versión de Desarrollo • Android APK</span>
+        <div>
+            <img src="logo.png" alt="Logo Last Dungeon" class="game-logo">
+        </div>
+        <span class="badge">Versión v1.0 • Android APK</span>
         <h1>LAST DUNGEON</h1>
         <p class="subtitle">Aventura, exploración y combate 2D en las profundidades de la mazmorra. Derrota enemigos, recolecta monedas y mejora a tu héroe.</p>
-        <a href="https://github.com/daxgmg/last-dungeon/releases/download/v1.0/Last.Dungeon.apk" download class="btn-download">Descargar APK (28 MB)</a>
+        <a href="https://github.com/daxgmg/last-dungeon/releases/download/v1.0/LastDungeon.apk" class="btn-download">
+            Descargar APK (28 MB)
+        </a>
     </header>
 
     <div class="container">
+        <h2>Capturas del Juego</h2>
+        <div class="gallery">
+            <div class="shot">
+                <img src="gameplay.jpg" alt="Combate y plataformas en el bosque">
+                <div class="shot-caption">
+                    <strong>Exploración y Combate 2D</strong>
+                    Enfréntate a enemigos como slimes y supera plataformas con controles táctiles en pantalla.
+                </div>
+            </div>
+            <div class="shot">
+                <img src="menu.jpg" alt="Menú principal de Last Dungeon">
+                <div class="shot-caption">
+                    <strong>Progreso Persistente</strong>
+                    Consulta tus monedas acumuladas y tu récord de mejor piso alcanzado desde el menú principal.
+                </div>
+            </div>
+            <div class="shot">
+                <img src="tienda.jpg" alt="Tienda de mejoras">
+                <div class="shot-caption">
+                    <strong>Tienda de Mejoras</strong>
+                    Invierte tus monedas para potenciar tu Estamina, Salud y Daño de espada.
+                </div>
+            </div>
+            <div class="shot">
+                <img src="inventario.jpg" alt="Inventario de equipamiento">
+                <div class="shot-caption">
+                    <strong>Inventario y Equipo</strong>
+                    Equipa o retira armas y botas obtenidas en tu aventura antes de entrar a la mazmorra.
+                </div>
+            </div>
+            <div class="shot">
+                <img src="ranking.jpg" alt="Tabla de Ranking">
+                <div class="shot-caption">
+                    <strong>Ranking de Jugadores</strong>
+                    Compite en la clasificación global según el piso más alto alcanzado.
+                </div>
+            </div>
+            <div class="shot">
+                <img src="login.jpg" alt="Pantalla de inicio de sesión">
+                <div class="shot-caption">
+                    <strong>Acceso por Código</strong>
+                    Crea tu perfil de jugador o inicia sesión mediante verificación por correo electrónico.
+                </div>
+            </div>
+        </div>
+
         <h2>Estructura de Niveles</h2>
         <div class="grid">
             <div class="card">
@@ -54,26 +170,6 @@
             </div>
         </div>
 
-        <h2>Características Principales</h2>
-        <div class="grid">
-            <div class="card">
-                <h3>Tienda de Mejoras</h3>
-                <p>Invierte tus monedas para aumentar tus corazones de <strong>Salud</strong>, tu <strong>Estamina</strong> para correr y el <strong>Daño</strong> de tu espada.</p>
-            </div>
-            <div class="card">
-                <h3>Inventario y Equipo</h3>
-                <p>Administra tus armas y botas obtenidas y equípalas antes de entrar a cada partida.</p>
-            </div>
-            <div class="card">
-                <h3>Ranking Global</h3>
-                <p>Compite con otros jugadores por alcanzar el piso más alto dentro de la mazmorra.</p>
-            </div>
-            <div class="card">
-                <h3>Acceso por Código</h3>
-                <p>Registro e inicio de sesión rápido y seguro mediante código de verificación enviado a tu correo.</p>
-            </div>
-        </div>
-
         <h2>Controles Táctiles</h2>
         <div class="steps-box">
             <ul>
@@ -86,16 +182,16 @@
         <h2>Requisitos e Instalación en Android</h2>
         <div class="steps-box">
             <ul>
-                <li><strong>Requisitos:</strong> Dispositivo Android compatible, al menos <strong>28 MB</strong> de espacio libre, conexión a Internet y un correo electrónico real para recibir el código de verificación.</li>
-                <li><strong>Paso 1:</strong> Pulsa el botón <em>Descargar APK (28 MB)</em> en la parte superior.</li>
-                <li><strong>Paso 2:</strong> Abre el archivo <code>LastDungeon.apk</code> desde tus descargas y habilita <em>"Instalar aplicaciones de orígenes desconocidos"</em> si Android lo solicita.</li>
-                <li><strong>Paso 3:</strong> Instala el juego, regístrate con tu correo y comienza tu aventura.</li>
+                <li><strong>Requisitos:</strong> Dispositivo Android compatible, al menos <strong>28 MB</strong> de almacenamiento libre, conexión a Internet y un correo electrónico real para recibir el código de verificación.</li>
+                <li><strong>Paso 1:</strong> Pulsa el botón <em>Descargar APK (28 MB)</em> en la parte superior para bajar <code>LastDungeon.apk</code>.</li>
+                <li><strong>Paso 2:</strong> Abre el archivo descargado y habilita <em>"Instalar aplicaciones de orígenes desconocidos"</em> si Android lo solicita.</li>
+                <li><strong>Paso 3:</strong> Completa la instalación, regístrate con tu correo y comienza tu partida.</li>
             </ul>
         </div>
     </div>
 
     <footer>
-        Last Dungeon — Todos los derechos reservados • Versión de Desarrollo
+        Last Dungeon — Todos los derechos reservados • Grupo 3 • Versión v1.0
     </footer>
 </body>
 </html>
